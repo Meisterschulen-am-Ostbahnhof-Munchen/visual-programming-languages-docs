@@ -7,14 +7,14 @@ This page describes BLE next to WiFi, the license check of the firmware and the 
 
     - **BLE next to WiFi** (LOGIBUS `41c832a8`, `edbfec48`): built, not tested on the board.
     - **License check** (LOGIBUS `f0da1d24`): developed, not tested on hardware. The exception is the test with a machine file, see below.
-    - **TPMS library `logiBUS_tpms`**: developed, ELFs built, not tested on hardware. The ELF only loads with a firmware from state `c95b7662`, this firmware has not been built yet.
+    - **TPMS library `logiBUS_tpms`**: developed, ELFs built, not tested on hardware. Minimum firmware `b-266-g5494b8ae`, the first build with the host tables from `c95b7662`.
 
 ## Minimum firmware per library
 
 | Library | Minimum firmware |
 | --- | --- |
 | `logiBUS_wifi` 1.0.0 | from b-254 (`g995b6b3d`) |
-| `logiBUS_tpms` 1.0.0 | Firmware with the host tables from `c95b7662` (not built yet). With older firmware the ELF does not load because of missing symbols. |
+| `logiBUS_tpms` 1.0.0 | from b-266 (`b-266-g5494b8ae`), the first build with the host tables from `c95b7662`. With `b-254` or older the ELF does not load because 14 symbols are missing (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`). |
 | `logiBUS_ctis` 1.0.0 | from b-276 (`b-276-ga607c6f4`). With older firmware the ELF does not load because the symbols `ctis_link_*` are missing. |
 | `logiBUS_onewire` (`DS18B20A`) | no new firmware needed |
 

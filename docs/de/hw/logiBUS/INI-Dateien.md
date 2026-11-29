@@ -108,7 +108,7 @@ Abschnitt `[functionalities]`. Zu `PART_13_FS` und `PART_13_FSC` siehe die Seite
 
 ### Abschnitt `[ctis_link]` (neu)
 
-CTIS-Kopplung, siehe [CTIS-Kopplung](CTIS-Kopplung.md). Stand laut Firmware-Entwicklung: entwickelt, nicht gebaut, nicht auf Hardware getestet.
+CTIS-Kopplung, siehe [CTIS-Kopplung](CTIS-Kopplung.md). Stand laut Firmware-Entwicklung: entwickelt, Firmware gebaut (ab b-276), nicht auf Hardware getestet.
 
 | Schlüssel | Vorgabe | Bedeutung |
 | --- | --- | --- |

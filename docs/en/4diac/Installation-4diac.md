@@ -1,5 +1,8 @@
 # 📦 Installing Eclipse 4diac™
 
+!!! tip "Faster with the training installer"
+    For students the [training installer](Trainings-Installer.md) is the standard way. The following guide describes the way **without the installer**.
+
 How to install 4diac
 [https://cloud.ms-muc.de/](https://cloud.ms-muc.de/)
 /volume1/GroupDrives/Students/AgriculturalMechanics/Teaching/SL/Visual-Programming/4diac-ide.zip

@@ -1,5 +1,8 @@
 # 📦 Installation Eclipse 4diac™
 
+!!! tip "Schneller mit dem Trainings-Installer"
+    Für Schüler ist der [Trainings-Installer](Trainings-Installer.md) der Standardweg. Die folgende Anleitung beschreibt den Weg **ohne Installer**.
+
 Wie man 4 diac installiert
 
 [https://cloud.ms-muc.de/](https://cloud.ms-muc.de/)

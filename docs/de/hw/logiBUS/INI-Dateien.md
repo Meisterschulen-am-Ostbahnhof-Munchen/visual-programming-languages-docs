@@ -106,6 +106,15 @@ Abschnitt `[functionalities]`. Zu `PART_13_FS` und `PART_13_FSC` siehe die Seite
 | `PART_13_FSC` | `0` | File Server Client (Functionality 18) |
 | `PART_14` | `0` | |
 
+### Abschnitt `[ctis_link]` (neu)
+
+CTIS-Kopplung, siehe [CTIS-Kopplung](CTIS-Kopplung.md). Stand laut Firmware-Entwicklung: entwickelt, nicht gebaut, nicht auf Hardware getestet.
+
+| Schlüssel | Vorgabe | Bedeutung |
+| --- | --- | --- |
+| `enabled` | `0` | `1` = CTIS-Kopplung an. Solange `0`, ändert sich am Bus nichts. |
+| `max_peers` | `2` | Partner, die empfangen werden, 1 bis 2 |
+
 ## device.ini
 
 Abschnitt `[ControlFunction01]`, die Bestandteile des ISOBUS-NAME:

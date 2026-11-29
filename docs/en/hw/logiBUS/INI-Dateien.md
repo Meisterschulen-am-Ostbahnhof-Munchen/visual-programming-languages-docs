@@ -108,7 +108,7 @@ Section `[functionalities]`. For `PART_13_FS` and `PART_13_FSC` see the page on 
 
 ### Section `[ctis_link]` (new)
 
-CTIS coupling, see [CTIS coupling](CTIS-Kopplung.md). State according to the firmware development: developed, not built, not tested on hardware.
+CTIS coupling, see [CTIS coupling](CTIS-Kopplung.md). State according to the firmware development: developed, firmware built (from b-276), not tested on hardware.
 
 | Key | Default | Meaning |
 | --- | --- | --- |

@@ -2,8 +2,8 @@
 
 The CTIS coupling lets logiBUS devices exchange data over the ISOBUS with tire pressure control systems (CTIS, tire pressure control) and a compressor unit (CompCon).
 
-!!! warning "State: developed, not built, not tested on hardware"
-    The statements come from the firmware development (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 branch `feature/logibus-ctis-lib`, concept `docs/ctis_ble_konzept.md` part 1). The state is committed but **not built yet** and **not tested on hardware**. I have not checked the commits myself. There are no exercises yet.
+!!! warning "State: developed, firmware built, not tested on hardware"
+    The statements come from the firmware development (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1 branch `feature/logibus-ctis-lib`, concept `docs/ctis_ble_konzept.md` part 1). The state is committed, the firmware is built (`v0.27-alpha-b-276-ga607c6f4`), but **not tested on hardware**. I have not checked the commits myself. There are no exercises yet.
 
 ## Switching it on
 
@@ -48,4 +48,4 @@ logiBUS becomes the CompCon with `Device_class = 13` alone. There is no separate
 
 ## Blocks
 
-The library `logiBUS_ctis` 1.0.0 (package `logiBUS::ctis`) contains `CTIS_LINK`, `CTIS_LINK_SPLIT` and the adapter `ACTIS`. Minimum firmware: the first build from LOGIBUS `1d4e89a5`, plus `make_elf_libs` (host table with `ctis_link_*`). The firmware development names the build as soon as it exists.
+The library `logiBUS_ctis` 1.0.0 (package `logiBUS::ctis`) contains `CTIS_LINK`, `CTIS_LINK_SPLIT` and the adapter `ACTIS`. Minimum firmware: `b-276-ga607c6f4` (`v0.27-alpha-b-276-ga607c6f4`). With older firmware the ELF does not load because the symbols `ctis_link_*` are missing.

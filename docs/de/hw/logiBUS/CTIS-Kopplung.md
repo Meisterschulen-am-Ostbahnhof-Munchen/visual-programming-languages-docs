@@ -2,8 +2,8 @@
 
 Die CTIS-Kopplung lässt logiBUS-Geräte mit Reifendruck-Regelanlagen (CTIS, Tire Pressure Control) und einer Kompressor-Einheit (CompCon) Daten über den ISOBUS austauschen.
 
-!!! warning "Stand: entwickelt, nicht gebaut, nicht auf Hardware getestet"
-    Die Angaben stammen von der Firmware-Entwicklung (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1-Branch `feature/logibus-ctis-lib`, Konzept `docs/ctis_ble_konzept.md` Teil 1). Der Stand ist committet, aber **noch nicht gebaut** und **nicht auf Hardware getestet**. Ich habe die Commits nicht selbst geprüft. Übungen gibt es noch keine.
+!!! warning "Stand: entwickelt, Firmware gebaut, nicht auf Hardware getestet"
+    Die Angaben stammen von der Firmware-Entwicklung (LOGIBUS `1d4e89a5`, forte `c8a3cf953`, training1-Branch `feature/logibus-ctis-lib`, Konzept `docs/ctis_ble_konzept.md` Teil 1). Der Stand ist committet, die Firmware ist gebaut (`v0.27-alpha-b-276-ga607c6f4`), aber **nicht auf Hardware getestet**. Ich habe die Commits nicht selbst geprüft. Übungen gibt es noch keine.
 
 ## Einschalten
 
@@ -48,4 +48,4 @@ logiBUS wird zum CompCon allein mit `Device_class = 13`. Eine eigene Rolle gibt 
 
 ## Bausteine
 
-Die Bibliothek `logiBUS_ctis` 1.0.0 (Paket `logiBUS::ctis`) enthält `CTIS_LINK`, `CTIS_LINK_SPLIT` und den Adapter `ACTIS`. Mindest-Firmware: der erste Build ab LOGIBUS `1d4e89a5`, dazu `make_elf_libs` (Host-Tabelle mit `ctis_link_*`). Den Build nennt die Firmware-Entwicklung, sobald er da ist.
+Die Bibliothek `logiBUS_ctis` 1.0.0 (Paket `logiBUS::ctis`) enthält `CTIS_LINK`, `CTIS_LINK_SPLIT` und den Adapter `ACTIS`. Mindest-Firmware: `b-276-ga607c6f4` (`v0.27-alpha-b-276-ga607c6f4`). Mit älterer Firmware lädt die ELF nicht, weil die Symbole `ctis_link_*` fehlen.

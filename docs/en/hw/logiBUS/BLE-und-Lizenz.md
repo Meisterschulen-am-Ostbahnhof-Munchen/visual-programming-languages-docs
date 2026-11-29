@@ -15,6 +15,7 @@ This page describes BLE next to WiFi, the license check of the firmware and the 
 | --- | --- |
 | `logiBUS_wifi` 1.0.0 | from b-254 (`g995b6b3d`) |
 | `logiBUS_tpms` 1.0.0 | Firmware with the host tables from `c95b7662` (not built yet). With older firmware the ELF does not load because of missing symbols. |
+| `logiBUS_ctis` 1.0.0 | from b-276 (`b-276-ga607c6f4`). With older firmware the ELF does not load because the symbols `ctis_link_*` are missing. |
 | `logiBUS_onewire` (`DS18B20A`) | no new firmware needed |
 
 Limits of the blocks with `IND`: at most 8 TPMS blocks at the same time (`TPMS_SENSOR` and `TPMS_LEARN` together) and 8 `WIFI_*` blocks together with `BLE_MODE`. Beyond that `STATUS` reports "more than 8 TPMS FBs with IND" or "more than 8 WiFi/BLE FBs with IND".

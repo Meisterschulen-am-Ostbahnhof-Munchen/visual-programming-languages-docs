@@ -34,7 +34,7 @@ Rules that follow:
 - Selecting the access point mode while BLE is on is rejected (`WIFI_MODE` reports "AP + BLE unstable (Espressif C1), switch BLE off first").
 - If `wlan.ini` contains both, WiFi wins at boot. BLE stays off, the log says "BLE stays off".
 
-BLE is switched on with `[general] ble = 1` in [wlan.ini](INI-Dateien.md) or with the block `BLE_MODE` (see below).
+BLE is switched on with `[general] ble = 1` in [wlan.ini](INI-Dateien.md) or with the block `BLE_MODE` (see below). For this the WiFi mode must not be an access point mode, so `mode = WIFI_MODE_STA` or `WIFI_MODE_NULL`. If `wlan.ini` selects an AP mode, BLE stays off at boot.
 
 **Boards:** all S3 boards and the Trainer20 (S31), with Bluedroid. The P4 has no BLE.
 

@@ -41,7 +41,7 @@ logiBUS becomes the CompCon with `Device_class = 13` alone. There is no separate
 - PGN `0xFFEB` "CTIS_Tx_Status1", every 200 ms to all. The format is bit-exact like the CTIS devices, logiBUS and CTIS run mixed.
 - Up to 2 partners in fixed slots 1 and 2. A partner keeps its slot through the NAME, also after an address change or when it comes back.
 - 600 ms without a message: the partner counts as offline, all its fields are 0.
-- The commands **road** (1), **field** (2) and **stop** (3) are pulses in one message. They are accepted on the falling edge, only if both sides have `VtActivated` and the TAN check passes. The TAN expires after about 12.8 s.
+- The commands **road** (1), **field** (2) and **stop** (3) are pulses in one message. They are accepted on the falling edge, only if both sides have `VtActivated` and the TAN check passes. The TAN check (lock after an own command) expires after about 12.8 s. The TAN itself does not expire: it keeps counting with every message and wraps from 255 to 1.
 - "Compressor OFF" of a partner always goes through.
 - Limit of the format: the TAN echo only applies to partner 1.
 - The real CompCon (CTIS1-98) speaks `0xFFEB` like any node, recognizable by `DevClass = 13`. A message `0xFFEA` does not exist, it was only a plan.

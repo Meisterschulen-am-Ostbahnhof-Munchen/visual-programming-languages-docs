@@ -41,7 +41,7 @@ logiBUS wird zum CompCon allein mit `Device_class = 13`. Eine eigene Rolle gibt 
 - PGN `0xFFEB` „CTIS_Tx_Status1“, alle 200 ms an alle. Das Format ist bitgenau wie bei den CTIS-Geräten, logiBUS und CTIS laufen gemischt.
 - Bis zu 2 Partner in festen Plätzen 1 und 2. Ein Partner behält seinen Platz über den NAME, auch nach einem Adresswechsel oder wenn er wiederkommt.
 - 600 ms ohne Nachricht: Der Partner gilt als offline, alle seine Felder sind 0.
-- Die Befehle **Straße** (1), **Feld** (2) und **Stopp** (3) sind Impulse in einer Nachricht. Sie werden auf die fallende Flanke angenommen, nur wenn beide Seiten `VtActivated` haben und die TAN-Prüfung passt. Die TAN läuft nach etwa 12,8 s ab.
+- Die Befehle **Straße** (1), **Feld** (2) und **Stopp** (3) sind Impulse in einer Nachricht. Sie werden auf die fallende Flanke angenommen, nur wenn beide Seiten `VtActivated` haben und die TAN-Prüfung passt. Die TAN-Prüfung (Sperre nach einem eigenen Befehl) läuft nach etwa 12,8 s ab. Die TAN selbst läuft nicht ab: Sie zählt mit jeder Nachricht weiter und springt von 255 auf 1.
 - „Kompressor AUS“ eines Partners geht immer durch.
 - Grenze des Formats: Das TAN-Echo gilt nur für Partner 1.
 - Das echte CompCon (CTIS1-98) spricht `0xFFEB` wie jeder Knoten, erkennbar an `DevClass = 13`. Eine Nachricht `0xFFEA` gibt es nicht, sie war nur ein Plan.

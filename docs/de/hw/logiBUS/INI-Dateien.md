@@ -43,6 +43,9 @@ Vorgabewerte stehen in Klammern. Fehlt ein Schlüssel, gilt der Vorgabewert.
 | `STATIC_DNS_RESOLVE_TEST` | `false` |
 | `RESOLVE_DOMAIN` | `www.google.com` |
 
+!!! note "DHCP-Regel"
+    `IP_ADDR`, `GATEWAY`, `NETMASK`, `MAIN_DNS_SERVER` und `BACKUP_DNS_SERVER` gelten nur bei `DHCP_CLIENT = 0`. `FALLBACK_DNS_SERVER` wird auch bei DHCP gesetzt. Das gilt für `ethernet.ini` und für `[WIFI_STA]` in der `wlan.ini` (Angabe der Firmware-Entwicklung, nicht selbst geprüft).
+
 ### Abschnitt `[WIFI_AP]`
 
 | Schlüssel | Vorgabe |
@@ -82,6 +85,9 @@ Drei Abschnitte, je einer pro Schnittstelle. Die Schlüssel sind in allen gleich
 | `[ETH_SPI2]` | `192.168.6.17` | `192.168.6.1` |
 
 Weitere Schlüssel in jedem Abschnitt: `NETMASK`, `DHCP_CLIENT` (`true`), `BACKUP_DNS_SERVER` und `FALLBACK_DNS_SERVER` (`0.0.0.0`), `hostname` (leer), `SNTP_SYNC` (`false`), `SNTP_SERVER_0` und `TZ`.
+
+!!! note "DHCP-Regel"
+    `IP_ADDR`, `GATEWAY`, `NETMASK`, `MAIN_DNS_SERVER` und `BACKUP_DNS_SERVER` gelten nur bei `DHCP_CLIENT = 0`. `FALLBACK_DNS_SERVER` wird auch bei DHCP gesetzt. Das gilt für `ethernet.ini` und für `[WIFI_STA]` in der `wlan.ini` (Angabe der Firmware-Entwicklung, nicht selbst geprüft).
 
 ## functionalities.ini
 

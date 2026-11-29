@@ -42,11 +42,27 @@ The wording "C1 = never together" comes from the firmware development: the firmw
 
 Espressif also describes for BLE scans next to WiFi: the scan window can fall into the WiFi time slice and be interrupted. Espressif therefore recommends setting scan interval and scan window to the same value. In `wlan.ini` this is already the case with `scan_interval_ms` and `scan_window_ms` (both default 100).
 
-Rules that follow:
+What the firmware makes of it (statements of the firmware development, built, not tested on hardware):
 
-- Switching BLE on while the access point is running is rejected.
-- Selecting the access point mode while BLE is on is rejected (`WIFI_MODE` reports "AP + BLE unstable (Espressif C1), switch BLE off first").
-- If `wlan.ini` contains both, WiFi wins at boot. BLE stays off, the log says "BLE stays off".
+| WiFi mode | BLE |
+| --- | --- |
+| off (`WIFI_MODE_NULL`) | allowed |
+| Station (`WIFI_MODE_STA`) | allowed |
+| Access point (`WIFI_MODE_AP`) | **rejected** |
+| AP + station (`WIFI_MODE_APSTA`) | **rejected** |
+
+- An access point without a connected device would be stable according to Espressif (Y), with a device it is unstable (C1). The firmware cannot keep clients away, so it always rejects the AP mode together with BLE.
+- The check is made against the **requested** mode, not against the current state.
+- `WIFI_SCAN` in station mode with BLE on is allowed.
+- **Ethernet is not affected.**
+
+The three messages:
+
+| Where | Text |
+| --- | --- |
+| Block `BLE_MODE` (AP mode active) | `switch to WiFi mode 0 or 1 first` |
+| Block `WIFI_MODE` (BLE is on) | `AP + BLE unstable (Espressif C1), switch BLE off first`. Only the new wifi ELF shows this, an older one reports "unknown result". |
+| Boot, when `wlan.ini` asks for both | `BLE stays off` in the log. WiFi wins, BLE stays off. |
 
 BLE is switched on with `[general] ble = 1` in [wlan.ini](INI-Dateien.md) or with the block `BLE_MODE` (see below). For this the WiFi mode must not be an access point mode, so `mode = WIFI_MODE_STA` or `WIFI_MODE_NULL`. If `wlan.ini` selects an AP mode, BLE stays off at boot.
 

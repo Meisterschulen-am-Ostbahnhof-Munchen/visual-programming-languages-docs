@@ -42,11 +42,27 @@ Der Wortlaut „C1 = nie gleichzeitig“ stammt von der Firmware-Entwicklung: Di
 
 Außerdem beschreibt Espressif für BLE-Scans neben WLAN: Das Scan-Fenster kann in die WLAN-Zeitscheibe fallen und unterbrochen werden. Espressif empfiehlt deshalb, Scan-Intervall und Scan-Fenster gleich zu setzen. In der `wlan.ini` ist das mit `scan_interval_ms` und `scan_window_ms` (beide Vorgabe 100) schon der Fall.
 
-Regeln daraus:
+Was die Firmware daraus macht (Angaben der Firmware-Entwicklung, gebaut, auf Hardware nicht getestet):
 
-- BLE einschalten, während der Access Point läuft, wird abgelehnt.
-- Den Access-Point-Modus bei eingeschaltetem BLE wählen wird abgelehnt (`WIFI_MODE` meldet „AP + BLE unstable (Espressif C1), switch BLE off first“).
-- Steht in der `wlan.ini` beides, gewinnt beim Boot das WLAN. BLE bleibt aus, im Log steht „BLE stays off“.
+| WLAN-Modus | BLE |
+| --- | --- |
+| aus (`WIFI_MODE_NULL`) | erlaubt |
+| Station (`WIFI_MODE_STA`) | erlaubt |
+| Access Point (`WIFI_MODE_AP`) | **abgelehnt** |
+| AP + Station (`WIFI_MODE_APSTA`) | **abgelehnt** |
+
+- Ein Access Point ohne verbundenes Gerät wäre laut Espressif stabil (Y), mit einem Gerät instabil (C1). Die Firmware kann Clients aber nicht fernhalten und lehnt deshalb den AP-Modus mit BLE immer ab.
+- Geprüft wird gegen den **angeforderten** Modus, nicht gegen den aktuellen Zustand.
+- `WIFI_SCAN` im Station-Modus mit eingeschaltetem BLE ist erlaubt.
+- **Ethernet ist nicht betroffen.**
+
+Die drei Meldungen:
+
+| Wo | Text |
+| --- | --- |
+| Baustein `BLE_MODE` (AP-Modus aktiv) | `switch to WiFi mode 0 or 1 first` |
+| Baustein `WIFI_MODE` (BLE ist an) | `AP + BLE unstable (Espressif C1), switch BLE off first`. Das zeigt erst die neue wifi-ELF, eine ältere meldet „unknown result“. |
+| Boot, wenn die `wlan.ini` beides verlangt | im Log `BLE stays off`. Das WLAN gewinnt, BLE bleibt aus. |
 
 BLE schaltet man mit `[general] ble = 1` in der [wlan.ini](INI-Dateien.md) oder mit dem Baustein `BLE_MODE` (siehe unten). Dazu darf der WLAN-Modus kein Access-Point-Modus sein, also `mode = WIFI_MODE_STA` oder `WIFI_MODE_NULL`. Steht in der `wlan.ini` ein AP-Modus, bleibt BLE beim Boot aus.
 

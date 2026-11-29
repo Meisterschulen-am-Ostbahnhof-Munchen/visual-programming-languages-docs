@@ -43,6 +43,9 @@ Default values are given in parentheses. If a key is missing, the default applie
 | `STATIC_DNS_RESOLVE_TEST` | `false` |
 | `RESOLVE_DOMAIN` | `www.google.com` |
 
+!!! note "DHCP rule"
+    `IP_ADDR`, `GATEWAY`, `NETMASK`, `MAIN_DNS_SERVER` and `BACKUP_DNS_SERVER` only apply with `DHCP_CLIENT = 0`. `FALLBACK_DNS_SERVER` is also set with DHCP. This applies to `ethernet.ini` and to `[WIFI_STA]` in `wlan.ini` (statement of the firmware development, not checked by me).
+
 ### Section `[WIFI_AP]`
 
 | Key | Default |
@@ -82,6 +85,9 @@ Three sections, one per interface. The keys are the same in all of them, only th
 | `[ETH_SPI2]` | `192.168.6.17` | `192.168.6.1` |
 
 Further keys in each section: `NETMASK`, `DHCP_CLIENT` (`true`), `BACKUP_DNS_SERVER` and `FALLBACK_DNS_SERVER` (`0.0.0.0`), `hostname` (empty), `SNTP_SYNC` (`false`), `SNTP_SERVER_0` and `TZ`.
+
+!!! note "DHCP rule"
+    `IP_ADDR`, `GATEWAY`, `NETMASK`, `MAIN_DNS_SERVER` and `BACKUP_DNS_SERVER` only apply with `DHCP_CLIENT = 0`. `FALLBACK_DNS_SERVER` is also set with DHCP. This applies to `ethernet.ini` and to `[WIFI_STA]` in `wlan.ini` (statement of the firmware development, not checked by me).
 
 ## functionalities.ini
 

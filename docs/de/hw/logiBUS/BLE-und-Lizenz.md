@@ -9,6 +9,16 @@ Diese Seite beschreibt BLE neben dem WLAN, die Lizenzprüfung der Firmware und d
     - **Lizenzprüfung** (LOGIBUS `f0da1d24`): entwickelt, nicht auf Hardware getestet. Ausgenommen ist der Test mit einer Maschinendatei, siehe unten.
     - **TPMS-Bibliothek `logiBUS_tpms`**: entwickelt, ELFs gebaut, auf Hardware nicht getestet. Die ELF lädt erst mit einer Firmware ab Stand `c95b7662`, diese Firmware ist noch nicht gebaut.
 
+## Mindest-Firmware je Bibliothek
+
+| Bibliothek | Mindest-Firmware |
+| --- | --- |
+| `logiBUS_wifi` 1.0.0 | ab b-254 (`g995b6b3d`) |
+| `logiBUS_tpms` 1.0.0 | Firmware mit den Host-Tabellen ab `c95b7662` (noch nicht gebaut). Mit älterer Firmware lädt die ELF wegen fehlender Symbole nicht. |
+| `logiBUS_onewire` (`DS18B20A`) | keine neue Firmware nötig |
+
+Grenzen der Bausteine mit `IND`: höchstens 8 TPMS-Bausteine gleichzeitig (`TPMS_SENSOR` und `TPMS_LEARN` zusammen) und 8 Bausteine `WIFI_*` mit `BLE_MODE` zusammen. Darüber meldet `STATUS` „more than 8 TPMS FBs with IND“ bzw. „more than 8 WiFi/BLE FBs with IND“.
+
 ## BLE neben dem WLAN
 
 BLE ist ein eigener Schalter neben dem WLAN-Modus. Die Firmware **scannt nur passiv** und verbindet sich nicht.

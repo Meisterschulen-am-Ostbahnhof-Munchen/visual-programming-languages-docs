@@ -23,10 +23,24 @@ Grenzen der Bausteine mit `IND`: höchstens 8 TPMS-Bausteine gleichzeitig (`TPMS
 
 BLE ist ein eigener Schalter neben dem WLAN-Modus. Die Firmware **scannt nur passiv** und verbindet sich nicht.
 
-| Kombination | Ergebnis |
-| --- | --- |
-| Station (STA) und BLE | erlaubt |
-| Access Point (Modus 2 oder 3) und BLE | **nie gleichzeitig** (Espressif-Koexistenztabelle, Eintrag C1) |
+Die Koexistenz regelt Espressif über eine Tabelle (Quelle: [RF Coexistence](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/coexist.html) im ESP-IDF-Programmierhandbuch; die Tabelle ist für ESP32-S3 und ESP32-S31 gleich). Eine Funkstrecke teilen sich WLAN und BLE im Zeitmultiplex.
+
+| WLAN-Zustand | BLE Scan | BLE Advertising | BLE verbunden |
+| --- | --- | --- | --- |
+| STA: Scan, Verbinden, Verbunden | Y | Y | Y |
+| SoftAP: nur Beacon senden | Y | Y | Y |
+| SoftAP: Gerät verbindet sich oder ist verbunden | C1 | C1 | C1 |
+| Sniffer (Empfang) | C1 | C1 | C1 |
+| ESP-NOW: Senden | Y | Y | Y |
+| ESP-NOW: Empfangen | S | S | S |
+
+- **Y**: unterstützt, die Leistung ist stabil.
+- **C1**: unterstützt, die Leistung ist **instabil**.
+- **S**: nur im STA-Modus stabil, sonst nicht unterstützt.
+
+Der Wortlaut „C1 = nie gleichzeitig“ stammt von der Firmware-Entwicklung: Die Firmware lässt Access Point (Modus 2 oder 3) und BLE bewusst **nicht zusammen** laufen, weil Espressif dafür nur instabile Leistung zusagt. Das ist eine Entscheidung der Firmware, nicht die Aussage der Tabelle.
+
+Außerdem beschreibt Espressif für BLE-Scans neben WLAN: Das Scan-Fenster kann in die WLAN-Zeitscheibe fallen und unterbrochen werden. Espressif empfiehlt deshalb, Scan-Intervall und Scan-Fenster gleich zu setzen. In der `wlan.ini` ist das mit `scan_interval_ms` und `scan_window_ms` (beide Vorgabe 100) schon der Fall.
 
 Regeln daraus:
 

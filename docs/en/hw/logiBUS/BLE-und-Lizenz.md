@@ -23,16 +23,46 @@ Limits of the blocks with `IND`: at most 8 TPMS blocks at the same time (`TPMS_S
 
 BLE is a separate switch next to the WiFi mode. The firmware **only scans passively** and does not connect.
 
-| Combination | Result |
+Espressif regulates the coexistence with a table (source: [RF Coexistence](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/coexist.html) in the ESP-IDF programming guide; the table is the same for ESP32-S3 and ESP32-S31). WiFi and BLE share one RF path by time-division multiplexing.
+
+| WiFi state | BLE scan | BLE advertising | BLE connected |
+| --- | --- | --- | --- |
+| STA: scan, connecting, connected | Y | Y | Y |
+| SoftAP: sending beacons only | Y | Y | Y |
+| SoftAP: a device is connecting or connected | C1 | C1 | C1 |
+| Sniffer (receive) | C1 | C1 | C1 |
+| ESP-NOW: send | Y | Y | Y |
+| ESP-NOW: receive | S | S | S |
+
+- **Y**: supported, the performance is stable.
+- **C1**: supported, the performance is **unstable**.
+- **S**: stable only in STA mode, otherwise not supported.
+
+The wording "C1 = never together" comes from the firmware development: the firmware deliberately does **not** let the access point (mode 2 or 3) and BLE run together, because Espressif only promises unstable performance for it. That is a decision of the firmware, not a statement of the table.
+
+Espressif also describes for BLE scans next to WiFi: the scan window can fall into the WiFi time slice and be interrupted. Espressif therefore recommends setting scan interval and scan window to the same value. In `wlan.ini` this is already the case with `scan_interval_ms` and `scan_window_ms` (both default 100).
+
+What the firmware makes of it (statements of the firmware development, built, not tested on hardware):
+
+| WiFi mode | BLE |
 | --- | --- |
-| Station (STA) and BLE | allowed |
-| Access point (mode 2 or 3) and BLE | **never together** (Espressif coexistence table, entry C1) |
+| off (`WIFI_MODE_NULL`) | allowed |
+| Station (`WIFI_MODE_STA`) | allowed |
+| Access point (`WIFI_MODE_AP`) | **rejected** |
+| AP + station (`WIFI_MODE_APSTA`) | **rejected** |
 
-Rules that follow:
+- An access point without a connected device would be stable according to Espressif (Y), with a device it is unstable (C1). The firmware cannot keep clients away, so it always rejects the AP mode together with BLE.
+- The check is made against the **requested** mode, not against the current state.
+- `WIFI_SCAN` in station mode with BLE on is allowed.
+- **Ethernet is not affected.**
 
-- Switching BLE on while the access point is running is rejected.
-- Selecting the access point mode while BLE is on is rejected (`WIFI_MODE` reports "AP + BLE unstable (Espressif C1), switch BLE off first").
-- If `wlan.ini` contains both, WiFi wins at boot. BLE stays off, the log says "BLE stays off".
+The three messages:
+
+| Where | Text |
+| --- | --- |
+| Block `BLE_MODE` (AP mode active) | `switch to WiFi mode 0 or 1 first` |
+| Block `WIFI_MODE` (BLE is on) | `AP + BLE unstable (Espressif C1), switch BLE off first`. Only the new wifi ELF shows this, an older one reports "unknown result". |
+| Boot, when `wlan.ini` asks for both | `BLE stays off` in the log. WiFi wins, BLE stays off. |
 
 BLE is switched on with `[general] ble = 1` in [wlan.ini](INI-Dateien.md) or with the block `BLE_MODE` (see below). For this the WiFi mode must not be an access point mode, so `mode = WIFI_MODE_STA` or `WIFI_MODE_NULL`. If `wlan.ini` selects an AP mode, BLE stays off at boot.
 

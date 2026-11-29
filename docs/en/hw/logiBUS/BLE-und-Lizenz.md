@@ -1,0 +1,87 @@
+# BLE and license check
+
+This page describes BLE next to WiFi, the license check of the firmware and the tire pressure sensors (TPMS) that use both.
+
+!!! warning "State: built, not tested on hardware"
+    The statements come from the firmware development. I have not checked the commits myself.
+
+    - **BLE next to WiFi** (LOGIBUS `41c832a8`, `edbfec48`): built, not tested on the board.
+    - **License check** (LOGIBUS `f0da1d24`): developed, not tested on hardware. The exception is the test with a machine file, see below.
+    - **TPMS library `logiBUS_tpms`**: developed, ELFs built, not tested on hardware. The ELF only loads with a firmware from state `c95b7662`, this firmware has not been built yet.
+
+## BLE next to WiFi
+
+BLE is a separate switch next to the WiFi mode. The firmware **only scans passively** and does not connect.
+
+| Combination | Result |
+| --- | --- |
+| Station (STA) and BLE | allowed |
+| Access point (mode 2 or 3) and BLE | **never together** (Espressif coexistence table, entry C1) |
+
+Rules that follow:
+
+- Switching BLE on while the access point is running is rejected.
+- Selecting the access point mode while BLE is on is rejected (`WIFI_MODE` reports "AP + BLE unstable (Espressif C1), switch BLE off first").
+- If `wlan.ini` contains both, WiFi wins at boot. BLE stays off, the log says "BLE stays off".
+
+BLE is switched on with `[general] ble = 1` in [wlan.ini](INI-Dateien.md) or with the block `BLE_MODE` (see below).
+
+**Boards:** all S3 boards and the Trainer20 (S31), with Bluedroid. The P4 has no BLE.
+
+**Memory** (static, build b-259): S3 dual_can 60 % DIRAM, Trainer20 38 %. The image uses about 68 % (S3) and 77 % (S31) of the 4 MB OTA partition.
+
+## License check
+
+The firmware checks licenses through the C API `logibus_license_has`, `logibus_license_loaded` and listeners. A license uploaded later takes effect without a restart.
+
+Changes from firmware state `f0da1d24`:
+
+- The license page shows a new row "BLE TPMS" (entitlement `FEATURE_BLE_TPMS`).
+- The log contains neither license key nor License Key.
+- Faulty licenses no longer appear twice in the file list.
+
+### License files on the board
+
+Two files in `/data`, the names are free:
+
+| File | Content |
+| --- | --- |
+| `<name>.key` | The License Key as plain text, **without a line break at the end**. With a newline at the end the decryption fails. |
+| `<name>.lic` | Either a **license file** (`BEGIN LICENSE FILE`, valid for any board with this key) or a **machine file** (`BEGIN MACHINE FILE`, valid for one board only). |
+
+- The firmware writes the fingerprint of the board to the log at boot ("Fingerprint = …").
+- When checking out in Keygen, "include entitlements" must be set, otherwise the features are missing.
+- The firmware does not check the expiry date.
+
+**Hardware (confirmed by the user according to the firmware development, not checked by me):** A machine file "TEST Board BLE_TPMS (mit)" with `.key` was uploaded, verified and decrypted. The info page showed `FEATURE_BLE_TPMS`, `FEATURE_TC` and `FEATURE_UT`. That was on the older firmware b-241, so the row "BLE TPMS" was still missing.
+
+## Tire pressure sensors (`logiBUS_tpms` 1.0.0)
+
+Library for BLE tire pressure sensors (Clover), package `logiBUS::tpms`. Prerequisites: license `FEATURE_BLE_TPMS` (otherwise STATUS "no license (FEATURE_BLE_TPMS)") and BLE switched on (otherwise "BLE is off …"). On the P4: "no BLE on this board".
+
+### Blocks
+
+**`TPMS_SENSOR`**: one sensor. Inputs `QI` and `ID` (6 hex digits from the sticker, e.g. `215338`). Outputs `QO`, `STATUS`, `Pressure` (UDINT, Pa relative to ambient, unpressurized 0 or 1000), `Temp` (REAL, °C), `Battery` (USINT, %), `Leak`, `RSSI` and `Age` (TIME since the last packet).
+
+- `IND` comes with every packet of the sensor.
+- After `INIT`, `QO` means "registered", with `CNF`/`IND` it means "valid values".
+- The timeout is up to the application. At least 60 s, because pauses of 40 to 50 s were observed.
+
+**`TPMS_LEARN`**: `REQ` starts learning for `Seconds` (default 60, at most 600, 0 = stop). During that time the scan runs without a filter, afterwards the filter is set again automatically. `IND` comes for every new unknown sensor and at the end. `GET` with an index returns `Count`, `ID`, `Pressure`, `Battery` and `RSSI`.
+
+**`BLE_MODE`**: `Enable` (BOOL) switches BLE, `Save` writes `[general] ble` to `wlan.ini`. Outputs `Scanning` and `Packets` (advertising packets since boot). `IND` on every change of the BLE state. In AP mode STATUS reads "switch to WiFi mode 0 or 1 first". The input was first called `ON`, which is a reserved keyword, so it is now called `Enable`.
+
+### Sensor ID and MAC
+
+The MAC is `8x:EA:CA` plus the sticker, with `x` = first digit minus 1. The first digit is the wheel position:
+
+| First digit | Wheel |
+| --- | --- |
+| 1 | front left |
+| 2 | front right |
+| 3 | rear left |
+| 4 | rear right |
+
+Example: `215338` gives `81:EA:CA:21:53:38`. This means no learning is needed, and the registered sensors go into the filter list of the BLE controller. Up to 16 sensors are possible.
+
+**Hardware (confirmed by the user according to the firmware development, not checked by me):** The packet format was confirmed with the nRF sniffer on real Clover sensors (captures of 29.11.2026, pressure up to 1 bar, leak byte). Higher pressures (2 to 4 bar) against a pressure gauge are still open.

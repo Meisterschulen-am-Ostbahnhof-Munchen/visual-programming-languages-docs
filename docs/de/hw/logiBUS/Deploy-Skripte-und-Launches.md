@@ -459,3 +459,11 @@ Die Build-Skripte gibt es für diese Pools: `BuildAX` (Standardpool), `BuildEmpt
 
 1. Passendes `RunSkript_Build…` ausführen (oder `RunSkript_ALL_AX`).
 2. Danach die 4diac IDE aktualisieren und neu deployen.
+
+## Hinweise zum Firmware-Build (für Entwickler)
+
+Die Angaben stammen von der Firmware-Entwicklung. Der erste Punkt ist nach deren Angabe so gebaut worden, der zweite Punkt ist die vorgeschlagene Abhilfe zu einem aufgetretenen Fehler, nicht bestätigt.
+
+- Neue `sdkconfig`-Defaults greifen nur, wenn die `sdkconfig` im Build-Verzeichnis gelöscht wird. Sonst bleibt z. B. BT aus.
+- Fehlt für P4 oder S31 das App-Build-Verzeichnis, bricht forte mit „sdkconfig.h: No such file“ ab. Abhilfe: zuerst `./make_logiBUS.sh set-target <Board>` ausführen.
+- Ein neues forte-Modul (`logiBUS-tpms`) erscheint im forte-Build erst nach `cmake -DFORTE_MODULE_LOGIBUS_TPMS=ON` in `bin/<chip>` oder nach dem Löschen von `bin/<chip>`. `setup_*.sh` läuft nur, wenn `bin/` fehlt.

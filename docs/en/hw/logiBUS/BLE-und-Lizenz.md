@@ -14,8 +14,9 @@ This page describes BLE next to WiFi, the license check of the firmware and the 
 | Library | Minimum firmware |
 | --- | --- |
 | `logiBUS_wifi` 1.0.0 | from b-254 (`g995b6b3d`) |
-| `logiBUS_tpms` 1.0.0 | from b-266 (`b-266-g5494b8ae`), the first build with the host tables from `c95b7662`. With `b-254` or older the ELF does not load because 14 symbols are missing (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`). |
+| `logiBUS_tpms` 1.0.0 | from b-266 (`b-266-g5494b8ae`), the first build with the host tables from `c95b7662`. With `b-254` or older the ELF does not load because 14 symbols are missing (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`). The firmware recognizes Sysgration sensors (BSE-09T) only from b-290 (`b-290-gb8d76719`). |
 | `logiBUS_ctis` 1.0.0 | from b-276 (`b-276-ga607c6f4`). With older firmware the ELF does not load because the symbols `ctis_link_*` are missing. |
+| `logiBUS_io` (`logiBUS_PI_SLOW_ID`, `logiBUS_PI_SLOW_IDA`) | from b-290 (`v0.27-alpha-b-290-gb8d76719`). The new `logiBUS_io` ELF only loads on this firmware. |
 | `logiBUS_onewire` (`DS18B20A`) | no new firmware needed |
 
 Limits of the blocks with `IND`: at most 8 TPMS blocks at the same time (`TPMS_SENSOR` and `TPMS_LEARN` together) and 8 `WIFI_*` blocks together with `BLE_MODE`. Beyond that `STATUS` reports "more than 8 TPMS FBs with IND" or "more than 8 WiFi/BLE FBs with IND".

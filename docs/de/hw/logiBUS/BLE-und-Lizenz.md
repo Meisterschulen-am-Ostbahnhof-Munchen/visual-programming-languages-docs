@@ -14,8 +14,9 @@ Diese Seite beschreibt BLE neben dem WLAN, die Lizenzprüfung der Firmware und d
 | Bibliothek | Mindest-Firmware |
 | --- | --- |
 | `logiBUS_wifi` 1.0.0 | ab b-254 (`g995b6b3d`) |
-| `logiBUS_tpms` 1.0.0 | ab b-266 (`b-266-g5494b8ae`), der erste Build mit den Host-Tabellen aus `c95b7662`. Mit `b-254` oder älter lädt die ELF nicht, weil 14 Symbole fehlen (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`). |
+| `logiBUS_tpms` 1.0.0 | ab b-266 (`b-266-g5494b8ae`), der erste Build mit den Host-Tabellen aus `c95b7662`. Mit `b-254` oder älter lädt die ELF nicht, weil 14 Symbole fehlen (`logibus_ble_*`, `logibus_tpms_*`, `CIEC_TIME::setFromMilliSeconds`). Sysgration-Sensoren (BSE-09T) erkennt die Firmware erst ab b-290 (`b-290-gb8d76719`). |
 | `logiBUS_ctis` 1.0.0 | ab b-276 (`b-276-ga607c6f4`). Mit älterer Firmware lädt die ELF nicht, weil die Symbole `ctis_link_*` fehlen. |
+| `logiBUS_io` (`logiBUS_PI_SLOW_ID`, `logiBUS_PI_SLOW_IDA`) | ab b-290 (`v0.27-alpha-b-290-gb8d76719`). Die neue `logiBUS_io`-ELF lädt nur auf dieser Firmware. |
 | `logiBUS_onewire` (`DS18B20A`) | keine neue Firmware nötig |
 
 Grenzen der Bausteine mit `IND`: höchstens 8 TPMS-Bausteine gleichzeitig (`TPMS_SENSOR` und `TPMS_LEARN` zusammen) und 8 Bausteine `WIFI_*` mit `BLE_MODE` zusammen. Darüber meldet `STATUS` „more than 8 TPMS FBs with IND“ bzw. „more than 8 WiFi/BLE FBs with IND“.

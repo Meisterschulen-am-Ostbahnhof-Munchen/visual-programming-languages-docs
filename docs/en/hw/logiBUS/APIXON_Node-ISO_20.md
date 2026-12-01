@@ -172,7 +172,9 @@ Above these frequencies the input loses edges and counts inaccurately; it does n
 
 At 2.3 kHz about 0.2 V of ripple remains around the mean value; this fits an input hysteresis of about 0.2 V. This is a conclusion from the calculation; the input's threshold and hysteresis are not known. With a different duty cycle the mean value shifts and the limit would be lower. The filter sets no limit for the fast inputs at 20 kHz (full amplitude); there, the 33 nF at the input together with the generator's output impedance, or the firmware, probably limit it. This is not verified either.
 
-**Open observation from live testing (2026-08-30):** Only **4 of 8** pulse inputs work reliably at the same time (similar to the PWM observation, where only 8 of 12 outputs worked simultaneously). Likely a pin/peripheral sharing limit on the ESP32 side, but the exact cause is still open.
+**Observation from live testing (2026-08-30) and cause:** Only **4 of 8** pulse inputs work reliably at the same time (similar to the PWM observation, where only 8 of 12 outputs worked simultaneously). The firmware development names the cause (according to the firmware development, not verified by me): the ESP32-P4 has only 4 PCNT units (ESP-IDF 6.1.1, `pcnt_ll.h`: `PCNT_LL_UNITS_PER_INST` = 4). `IOHandleESP32PulseIN.cpp` allocates one unit per pulse input. From the 5th input on, `pcnt_new_unit` fails with `ESP_ERR_NOT_FOUND`. The encoders share the same 4 units. The same applies to the ESP32-S3.
+
+**From the next firmware (not built yet, not in a release):** The types `logiBUS_PI_SLOW_ID` and `logiBUS_PI_SLOW_IDA` count by GPIO interrupt without a PCNT unit. They are meant for low frequencies, about 2 kHz, probably up to 5 kHz (estimated, not measured). A 1 µs glitch filter runs on the ESP32-P4 and the ESP32-S31, the ESP32-S3 has none. Recommended split: `I1`–`I4` with `logiBUS_PI_ID` (PCNT, fast), `I5`–`I8` with `logiBUS_PI_SLOW_ID`. This needs a new firmware and a new `logiBUS_io` ELF. Neither is built yet, so until then the limit of 4 pulse inputs applies.
 
 ### Digital Outputs
 

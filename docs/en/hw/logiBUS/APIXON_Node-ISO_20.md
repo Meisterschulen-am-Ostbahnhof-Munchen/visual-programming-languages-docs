@@ -28,7 +28,6 @@ I n ──┬────────┬──── 47k ───┬───�
 | `I1`, `I2` ("fast") | 100 pF | about 2 µs | about 81 kHz |
 | `I3`-`I8` ("slow") | 100 nF | about 2 ms | about 81 Hz |
 
-- **`logiBUS_PI_FREQ_ID` on the P4:** for now use it only on `I1`/`I2`. The investigation is still going on.
 - **Formula:** f_c = 1 / (2π · R · C) with R = (47 kΩ ‖ 22 kΩ) + 4.7 kΩ ≈ 19.7 kΩ (divider with an ideal source plus the series resistor).
 - **Divider ratio:** 22 / (47 + 22) ≈ 0.32 by calculation. The schematic states "2.6 V at 12 V" instead; this difference is not resolved. The measurements below (10 V give 3180 mV at the pin, so 0.318) match the calculated value.
 - **Input resistance:** about 28 kΩ (47 kΩ in parallel with 69 kΩ, calculated, not measured).

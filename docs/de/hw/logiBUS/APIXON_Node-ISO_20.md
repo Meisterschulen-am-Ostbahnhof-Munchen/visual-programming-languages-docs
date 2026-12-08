@@ -28,7 +28,6 @@ I n ──┬────────┬──── 47k ───┬───�
 | `I1`, `I2` („schnell“) | 100 pF | ca. 2 µs | ca. 81 kHz |
 | `I3`–`I8` („langsam“) | 100 nF | ca. 2 ms | ca. 81 Hz |
 
-- **`logiBUS_PI_FREQ_ID` auf dem P4:** vorerst nur an `I1`/`I2` verwenden. Die Untersuchung läuft noch.
 - **Formel:** f_g = 1 / (2π · R · C) mit R = (47 kΩ ‖ 22 kΩ) + 4,7 kΩ ≈ 19,7 kΩ (Teiler bei idealer Quelle plus Längswiderstand).
 - **Teilerverhältnis:** rechnerisch 22 / (47 + 22) ≈ 0,32. Der Schaltplan nennt dagegen „2,6 V bei 12 V“; diese Abweichung ist nicht geklärt. Die Messungen unten (10 V ergeben 3180 mV am Pin, also 0,318) passen zum rechnerischen Wert.
 - **Eingangswiderstand:** ca. 28 kΩ (47 kΩ parallel zu 69 kΩ, gerechnet, nicht gemessen).

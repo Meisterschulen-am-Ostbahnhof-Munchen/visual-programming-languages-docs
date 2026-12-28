@@ -2,9 +2,10 @@
 
 Basis: **ESP32-S31-Function-CoreBoard-1** (Modul ESP32-S31-WROOM-3, 16 MB Flash, 16 MB PSRAM).
 
-!!! warning "Status"
-    Der ESP32-S31 ist in ESP-IDF 6.1 noch ein *Preview*-Target. Das Trainer20-Target ist angelegt und
-    im Build-Skript integriert, aber noch nicht auf der Hardware getestet.
+!!! note "Status"
+    Laut Firmware-Entwicklung ist der ESP32-S31 seit ESP-IDF 6.1.1 ein reguläres Target (kein *Preview* mehr).
+    Das Trainer20-Target ist im Build-Skript integriert. Die Angaben dieser Seite zu Belegung und Firmware
+    stammen von der Firmware-Entwicklung und sind von der Dokumentation nicht auf Hardware geprüft.
 
 Der Name steht für die 20 Anschlüsse: 8 Eingänge + 8 Ausgänge + 3 Encoder-Anschlüsse
 (Taster, A, B) + 1 DS1820-Anschluss (1-Wire).
@@ -58,9 +59,9 @@ Kein zweiter CAN-Bus (CAN2) auf diesem Board. R83 entfernen, siehe oben.
 | AnalogInput_I5 | 45             | ADC1_CH3  |
 | AnalogInput_I6 | 44             | ADC1_CH2  |
 | AnalogInput_I7 | 43             | ADC1_CH1  |
-| AnalogInput_I8 | –              | (kein Analogeingang, siehe Hinweis unten) |
+| AnalogInput_I8 | 42             | ADC1_CH0  |
 
-AnalogInput_I1–I7 sind Combo-Pins, die sich den physischen Pin mit dem
+AnalogInput_I1–I8 sind Combo-Pins, die sich den physischen Pin mit dem
 gleichnamigen digitalen Eingang teilen (I1↔AnalogInput_I1 usw.) — pro Pin kann nur
 eine der beiden Funktionen gleichzeitig genutzt werden. Sie liegen alle auf ADC1; ADC2 ist auf der
 Stiftleiste des CoreBoards nicht herausgeführt.
@@ -85,18 +86,18 @@ Messbereich in Volt werden auf der Hardware noch geprüft; die Angaben bei den
 | Input_I5 | 45             |
 | Input_I6 | 44             |
 | Input_I7 | 43             |
-| Input_I8 | 40             |
+| Input_I8 | 42             |
 
 ### Encoder
 
 | Signal           | Pin am CoreBoard | PIN (ESP32S31) |
 |------------------|------------------|----------------|
-| Encoder-Taster   | CLK              | 24             |
+| Encoder-Taster (Input_I9) | CLK     | 24             |
 | Encoder Kanal A  | D2               | 22             |
 | Encoder Kanal B  | D3               | 23             |
 
 Die Pins sind für den Encoder vorgesehen (Belegung siehe oben, SD-Karte nicht gleichzeitig nutzbar).
-Ein eigener Encoder-Baustein ist noch nicht Teil der Firmware.
+Laut Firmware-Entwicklung sind Encoder und Taster (als `Input_I9`) in der Firmware enthalten (von mir nicht geprüft).
 
 ### 1-Wire (DS1820)
 
@@ -104,7 +105,7 @@ Ein eigener Encoder-Baustein ist noch nicht Teil der Firmware.
 |----------|----------------|
 | 1-Wire   | 3              |
 
-Anschluss für einen DS1820-Temperatursensor (1-Wire-Bus). Ein Baustein dafür ist noch nicht Teil der Firmware.
+Anschluss für einen DS1820-Temperatursensor (1-Wire-Bus). Laut Firmware-Entwicklung ist der 1-Wire-Anschluss in der Firmware enthalten (von mir nicht geprüft).
 
 ### Digitale Ausgänge
 
@@ -112,7 +113,7 @@ Alle acht Ausgänge sind PWM- und servofähig.
 
 | Ausgang:   | PIN (ESP32S31) |
 |------------|----------------|
-| Output_Q01 | 42             |
+| Output_Q01 | 40             |
 | Output_Q02 | 39             |
 | Output_Q03 | 38             |
 | Output_Q04 | 37             |
@@ -122,11 +123,6 @@ Alle acht Ausgänge sind PWM- und servofähig.
 | Output_Q08 | 21 (SDIO_D1)   |
 
 Q07 und Q08 teilen sich die Pins mit dem SD-Karten-Slot, siehe oben.
-
-!!! note "Q01 und I8 sind auf der Platine vertauscht"
-    Auf dem Trainer20 sind die Anschlüsse von Q01 und I8 gekreuzt verdrahtet: Q01 liegt an GPIO42, I8 an
-    GPIO40. GPIO40 ist kein ADC-Pin, deshalb gibt es für I8 keinen Analogeingang (AnalogInput_I8 ist nicht
-    belegt). I8 ist der Taster des Joysticks und wird nur digital genutzt.
 
 ### Leistungsstufe
 
@@ -153,4 +149,4 @@ Treiber: `espressif/yt8531`, eingebunden über `ethernet_init`.
 | RX_CTL           | 15             |
 | RXD3, RXD2, RXD1, RXD0 | 16, 17, 18, 19 |
 
-PHY-Adresse wird automatisch erkannt. WLAN ist im ersten Schritt deaktiviert.
+PHY-Adresse wird automatisch erkannt. WLAN und BLE sind laut Firmware-Entwicklung eingeschaltet (von mir nicht geprüft).
